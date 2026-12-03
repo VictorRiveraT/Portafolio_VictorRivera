@@ -170,7 +170,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                   </p>
 
                   {/* Bouncy Keycap Chips for Languages + Stack */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="mt-4 mb-5 flex flex-wrap gap-1.5">
                     {project.languages.map((lang) => (
                       <span
                         key={lang}

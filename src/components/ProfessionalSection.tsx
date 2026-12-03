@@ -131,81 +131,81 @@ export function ProfessionalSection({ locale }: ProfessionalSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="mt-8 grid items-stretch gap-5 lg:grid-cols-2"
+              className="mt-8 space-y-5"
             >
-              <div className="flex flex-col gap-5">
-                <div className="rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
-                  <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#34d399]/20 text-[#059669] dark:text-[#6ee7b7]">
-                      <Briefcase className="h-4 w-4" />
-                    </span>
-                    {locale === 'es' ? 'Experiencia' : 'Experience'}
-                  </div>
-                  {EXPERIENCE.map((exp) => (
-                    <div key={exp.role.es} className="mt-3.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="font-display text-sm font-bold text-[#172820] dark:text-[#e2f1e8]">
-                          {exp.role[locale]}
-                        </h3>
-                        <span className="rounded-lg bg-[#34d399]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#047857] dark:text-[#6ee7b7]">
-                          {exp.period}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-xs font-semibold text-[#059669] dark:text-[#86efac]">
-                        {exp.organization[locale]}
-                      </p>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#486355] dark:text-[#a2bfb0]">
-                        {exp.summary[locale]}
-                      </p>
+              <div className="grid items-start gap-5 lg:grid-cols-2">
+                <div className="flex flex-col gap-5">
+                  <div className="rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
+                    <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#34d399]/20 text-[#059669] dark:text-[#6ee7b7]">
+                        <Briefcase className="h-4 w-4" />
+                      </span>
+                      {locale === 'es' ? 'Experiencia' : 'Experience'}
                     </div>
-                  ))}
-                </div>
-
-                <div className="flex-1 rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
-                  <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#5eead4]/20 text-[#0d9488] dark:text-[#5eead4]">
-                      <GraduationCap className="h-4 w-4" />
-                    </span>
-                    {locale === 'es' ? 'Formación Académica' : 'Education'}
-                  </div>
-                  <div className="mt-3.5 space-y-3.5">
-                    {EDUCATION.map((edu) => (
-                      <div
-                        key={edu.degree.es}
-                        className="rounded-2xl border border-[#dfeee6] bg-[#f6fbf8] p-3.5 dark:border-[#24362c] dark:bg-[#0d1410]/70"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-1">
+                    {EXPERIENCE.map((exp) => (
+                      <div key={exp.role.es} className="mt-3.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className="font-display text-sm font-bold text-[#172820] dark:text-[#e2f1e8]">
-                            {edu.degree[locale]}
+                            {exp.role[locale]}
                           </h3>
-                          <span className="font-mono text-[11px] text-[#536e60] dark:text-[#88a896]">
-                            {locale === 'es' ? edu.period : edu.periodEn}
+                          <span className="rounded-lg bg-[#34d399]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#047857] dark:text-[#6ee7b7]">
+                            {exp.period}
                           </span>
                         </div>
-                        <p className="text-xs font-medium text-[#486355] dark:text-[#b4d0c0]">
-                          {edu.institution[locale]}
+                        <p className="mt-0.5 text-xs font-semibold text-[#059669] dark:text-[#86efac]">
+                          {exp.organization[locale]}
                         </p>
-                        <p className="mt-1 text-xs text-[#536e60] dark:text-[#88a896]">
-                          {edu.details[locale]}
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#486355] dark:text-[#a2bfb0]">
+                          {exp.summary[locale]}
                         </p>
                       </div>
                     ))}
                   </div>
-                </div>
-              </div>
 
-              <div className="flex flex-col gap-5">
-                <div className="flex-1 rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
+                  <div className="rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
+                    <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#5eead4]/20 text-[#0d9488] dark:text-[#5eead4]">
+                        <GraduationCap className="h-4 w-4" />
+                      </span>
+                      {locale === 'es' ? 'Formación Académica' : 'Education'}
+                    </div>
+                    <div className="mt-3.5 space-y-3.5">
+                      {EDUCATION.map((edu) => (
+                        <div
+                          key={edu.degree.es}
+                          className="rounded-2xl border border-[#dfeee6] bg-[#f6fbf8] p-3.5 dark:border-[#24362c] dark:bg-[#0d1410]/70"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-1">
+                            <h3 className="font-display text-sm font-bold text-[#172820] dark:text-[#e2f1e8]">
+                              {edu.degree[locale]}
+                            </h3>
+                            <span className="font-mono text-[11px] text-[#536e60] dark:text-[#88a896]">
+                              {locale === 'es' ? edu.period : edu.periodEn}
+                            </span>
+                          </div>
+                          <p className="text-xs font-medium text-[#486355] dark:text-[#b4d0c0]">
+                            {edu.institution[locale]}
+                          </p>
+                          <p className="mt-1 text-xs text-[#536e60] dark:text-[#88a896]">
+                            {edu.details[locale]}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
                   <h3 className="font-display text-sm font-extrabold text-[#172820] dark:text-white">
                     {locale === 'es' ? 'Lenguajes y Tecnologías' : 'Languages & Tech Stack'}
                   </h3>
-                  <div className="mt-3.5 space-y-3.5">
+                  <div className="mt-4 space-y-4">
                     {TECH_STACK.map((group) => (
                       <div key={group.group.es}>
                         <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#536e60] dark:text-[#88a896]">
                           {group.group[locale]}
                         </p>
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        <div className="mt-2 flex flex-wrap gap-2">
                           {group.items.map((skill) => (
                             <span
                               key={skill}
@@ -219,31 +219,32 @@ export function ProfessionalSection({ locale }: ProfessionalSectionProps) {
                     ))}
                   </div>
                 </div>
+              </div>
 
-                <div className="rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
-                  <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#86efac]/25 text-[#15803d] dark:text-[#86efac]">
-                      <Languages className="h-4 w-4" />
-                    </span>
-                    {locale === 'es' ? 'Idiomas' : 'Languages'}
-                  </div>
-                  <div className="mt-3 grid grid-cols-3 gap-2.5">
-                    {LANGUAGES.map((lang) => (
-                      <motion.div
-                        key={lang.name.es}
-                        whileHover={{ y: -3, scale: 1.03 }}
-                        transition={{ type: 'spring', stiffness: 420, damping: 16 }}
-                        className="rounded-2xl border border-[#dfeee6] bg-[#f6fbf8] p-3 text-center dark:border-[#24362c] dark:bg-[#0d1410]/75"
-                      >
-                        <p className="font-display text-sm font-bold text-[#172820] dark:text-white">
-                          {lang.name[locale]}
-                        </p>
-                        <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#059669] dark:text-[#6ee7b7]">
-                          {lang.level[locale]}
-                        </p>
-                      </motion.div>
-                    ))}
-                  </div>
+              {/* Full-width compact Languages bar (eliminates empty vertical space) */}
+              <div className="rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
+                <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#86efac]/25 text-[#15803d] dark:text-[#86efac]">
+                    <Languages className="h-4 w-4" />
+                  </span>
+                  {locale === 'es' ? 'Idiomas' : 'Languages'}
+                </div>
+                <div className="mt-3.5 grid gap-3 sm:grid-cols-3">
+                  {LANGUAGES.map((lang) => (
+                    <motion.div
+                      key={lang.name.es}
+                      whileHover={{ y: -3, scale: 1.02 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+                      className="flex items-center justify-between rounded-2xl border border-[#dfeee6] bg-[#f6fbf8] px-4 py-3 dark:border-[#24362c] dark:bg-[#0d1410]/75"
+                    >
+                      <p className="font-display text-sm font-bold text-[#172820] dark:text-white">
+                        {lang.name[locale]}
+                      </p>
+                      <p className="font-mono text-xs font-semibold text-[#059669] dark:text-[#6ee7b7]">
+                        {lang.level[locale]}
+                      </p>
+                    </motion.div>
+                  ))}
                 </div>
               </div>
             </motion.div>

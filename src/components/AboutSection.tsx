@@ -68,8 +68,8 @@ const MILESTONE_META: Record<
 const FUN_KEYS = [
   { key: 'ML', tip: { es: 'Modelos desde cero', en: 'Models from scratch' }, color: 'text-[#6ee7b7]' },
   { key: 'C#', tip: { es: '.NET 8 Microservicios', en: '.NET 8 Microservices' }, color: 'text-[#86efac]' },
-  { key: 'PY', tip: { es: 'PyTorch & NLP', en: 'PyTorch & NLP' }, color: 'text-[#fde68a]' },
-  { key: '✦', tip: { es: '8.º ciclo UPCH', en: '8th sem UPCH' }, color: 'text-[#5eead4]' },
+  { key: 'PY', tip: { es: 'PyTorch & FastAPI', en: 'PyTorch & FastAPI' }, color: 'text-[#fde68a]' },
+  { key: '✦', tip: { es: 'Cloud & Arquitectura', en: 'Cloud & Architecture' }, color: 'text-[#5eead4]' },
 ];
 
 export function AboutSection({ locale }: AboutSectionProps) {
@@ -189,7 +189,7 @@ export function AboutSection({ locale }: AboutSectionProps) {
                   <span className="h-2.5 w-2.5 rounded-full bg-[#fde68a]" />
                 </div>
                 <span className="font-mono text-[11px] text-[#536e60] dark:text-[#88a896]">
-                  victor.dev ✦ lima
+                  victor.dev
                 </span>
               </div>
 
@@ -215,7 +215,7 @@ export function AboutSection({ locale }: AboutSectionProps) {
                     {locale === 'es' ? 'toca las teclas ↓' : 'press the keys ↓'}
                   </span>
                   <span className="rounded-full bg-[#34d399]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#047857] dark:text-[#6ee7b7]">
-                    UPCH 2026
+                    dev ✦ 2026
                   </span>
                 </div>
 

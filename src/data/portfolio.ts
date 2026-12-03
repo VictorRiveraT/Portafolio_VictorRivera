@@ -37,12 +37,12 @@ export const PROFILE = {
     en: 'Lima, Peru',
   },
   courseTag: {
-    es: 'Ingeniería Informática · UPCH · Lima, Perú',
-    en: 'Informatics Engineering · UPCH · Lima, Peru',
+    es: 'Disponible para oportunidades en ML & Software',
+    en: 'Open to ML & Software Engineering roles',
   },
   headline: {
-    es: 'Ingeniería Informática · Machine Learning & Arquitectura de Software',
-    en: 'Informatics Engineering · Machine Learning & Software Architecture',
+    es: 'Machine Learning & Arquitectura de Software',
+    en: 'Machine Learning & Software Architecture',
   },
   targetRole: {
     es: 'Perfil objetivo: ML Engineer & Arquitecto de Software (Junior / Practicante)',
@@ -61,7 +61,7 @@ export const PROFILE = {
 export const STATS = [
   {
     value: '8.º',
-    label: { es: 'Ciclo UPCH', en: 'UPCH Semester' },
+    label: { es: 'Ciclo', en: 'Semester' },
   },
   {
     value: '10',
