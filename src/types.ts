@@ -98,7 +98,9 @@ export interface AwardItem {
   year: string;
   distinction: LocalizedText;
   description: LocalizedText;
-  type: 'international' | 'national' | 'volunteer';
+  type: 'international' | 'program' | 'national' | 'volunteer';
+  evidenceUrl?: string;
+  evidenceType?: 'image' | 'pdf';
 }
 
 export interface TestimonialItem {

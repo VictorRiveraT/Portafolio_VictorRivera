@@ -68,12 +68,12 @@ export const STATS = [
     label: { es: 'Proyectos', en: 'Projects' },
   },
   {
-    value: '7',
+    value: '8',
     label: { es: 'Certificaciones', en: 'Certifications' },
   },
   {
-    value: '2',
-    label: { es: 'Premios', en: 'Awards' },
+    value: '3',
+    label: { es: 'Distinciones', en: 'Awards' },
   },
 ];
 
@@ -266,6 +266,15 @@ export const LANGUAGES = [
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'huawei-seeds',
+    title: 'Seeds for the Future Program — Certificate of Completion',
+    issuer: 'Huawei Perú',
+    platform: 'Huawei Global Flagship',
+    year: '2026',
+    category: 'cloud-arch',
+    skills: ['ICT Leadership', '5G & Cloud', 'AI & Digital Transformation'],
+  },
   {
     id: 'ml-spec',
     title: 'Machine Learning Specialization',
@@ -908,67 +917,96 @@ export const STAR_EXAMPLES: StarExample[] = [
 
 export const AWARDS: AwardItem[] = [
   {
+    id: 'seeds-2026',
+    type: 'program',
+    year: '2026',
+    distinction: {
+      es: 'Programa Internacional · Seleccionado',
+      en: 'International Flagship Program · Selected',
+    },
+    title: {
+      es: 'Huawei Seeds for the Future',
+      en: 'Huawei Seeds for the Future',
+    },
+    organization: {
+      es: 'Huawei Perú · Programa Global de Talento TIC (Nov 2026)',
+      en: 'Huawei Peru · Global ICT Talent Program (Nov 2026)',
+    },
+    description: {
+      es: 'Seleccionado para completar el programa insignia de Huawei enfocado en tecnologías emergentes, nube, IA, liderazgo digital e intercambio cultural.',
+      en: 'Selected to complete Huawei’s flagship ICT program covering emerging technologies, cloud, AI, digital leadership, and cross-cultural exchange.',
+    },
+    evidenceUrl: '/evidences/seeds-for-the-future-2026.jpg',
+    evidenceType: 'image',
+  },
+  {
     id: 'kiwie-2026',
     type: 'international',
     year: '2026',
     distinction: {
-      es: 'Medalla de Plata · Internacional',
-      en: 'Silver Medal · International',
+      es: 'Medalla de Plata (Silver Prize) · Internacional',
+      en: 'Silver Prize · International',
     },
     title: {
-      es: "19th Korea International Women's Invention Competition (Overseas)",
-      en: "19th Korea International Women's Invention Competition (Overseas)",
+      es: "Korea International Women's Invention Exposition (KIWIE)",
+      en: "Korea International Women's Invention Exposition (KIWIE)",
     },
     organization: {
-      es: 'KIWIE · Corea del Sur',
-      en: 'KIWIE · South Korea',
+      es: 'MOIP & Korea Women Inventors Association · Corea del Sur (Jul 2026)',
+      en: 'MOIP & Korea Women Inventors Association · South Korea (Jul 2026)',
     },
     description: {
-      es: 'Distinción internacional por innovación tecnológica e ingeniería aplicada.',
-      en: 'International recognition for technological innovation and applied engineering.',
+      es: 'Premio Silver Prize (N.º 2026-556) por el sistema portátil Safefry con sensores capacitivos y ópticos de turbidez para evaluar aceite vegetal.',
+      en: 'Awarded Silver Prize (No. 2026-556) for the portable Safefry system using capacitive and optical turbidity sensors for vegetable oil quality.',
     },
+    evidenceUrl: '/evidences/kiwie-2026.jpg',
+    evidenceType: 'image',
   },
   {
     id: 'runayay-2025',
     type: 'national',
     year: '2025',
     distinction: {
-      es: 'Tercer Puesto · Universitario',
-      en: 'Third Place · University',
+      es: 'Segundo Lugar · Concurso Universitario',
+      en: 'Second Place · University Competition',
     },
     title: {
-      es: 'Concurso de Prototipos "Runayay Cayetano"',
-      en: '"Runayay Cayetano" Prototype Competition',
+      es: 'III Concurso de Prototipos "Runayay Cayetano"',
+      en: 'III "Runayay Cayetano" Prototype Competition',
     },
     organization: {
-      es: 'Universidad Peruana Cayetano Heredia (UPCH)',
-      en: 'Cayetano Heredia Peruvian University (UPCH)',
+      es: 'Vicerrectorado de Investigación · UPCH (Dic 2025)',
+      en: 'Vice-Rectorate for Research · UPCH (Dec 2025)',
     },
     description: {
-      es: 'Reconocimiento institucional a la viabilidad técnica e impacto del prototipo.',
-      en: 'Institutional award for technical execution and social impact.',
+      es: 'Segundo Lugar otorgado por la Dirección Universitaria de Innovación y Emprendimiento por la viabilidad técnica e impacto del prototipo.',
+      en: 'Awarded Second Place by the University Directorate of Innovation & Entrepreneurship for prototype feasibility and impact.',
     },
+    evidenceUrl: '/evidences/runayay-2025.jpg',
+    evidenceType: 'image',
   },
   {
     id: 'volunteer-ia-2026',
     type: 'volunteer',
     year: '2026',
     distinction: {
-      es: 'Voluntariado · Responsabilidad Social',
-      en: 'Volunteering · Social Responsibility',
+      es: 'Facilitador Voluntario · Responsabilidad Social',
+      en: 'Volunteer Facilitator · Social Responsibility',
     },
     title: {
-      es: 'Taller: "Habilidades Informáticas e IA para la Educación"',
-      en: 'Workshop: "Computing & AI Skills for Education"',
+      es: 'Taller: "Desarrollo de Habilidades Informáticas e IA para la Educación"',
+      en: 'Workshop: "Developing Computing & AI Skills for Education"',
     },
     organization: {
-      es: 'Fac. Ciencias e Ingeniería & Med. Veterinaria — UPCH',
-      en: 'Sciences & Engineering and Vet. Medicine — UPCH',
+      es: 'Facultades de Ciencias e Ingeniería y Med. Veterinaria — UPCH (Oct 2026)',
+      en: 'Faculties of Sciences & Engineering and Vet. Medicine — UPCH (Oct 2026)',
     },
     description: {
-      es: 'Promoción del uso práctico y responsable de la IA en entornos educativos.',
-      en: 'Promoting practical, responsible AI adoption in educational settings.',
+      es: 'Participación como facilitador capacitando en herramientas informáticas e inteligencia artificial a los docentes del Colegio N.º 349 – Palao.',
+      en: 'Served as workshop facilitator training teachers from Colegio N.º 349 – Palao on practical computing and AI tools for education.',
     },
+    evidenceUrl: '/evidences/constancia-taller-ia-2026.pdf',
+    evidenceType: 'pdf',
   },
 ];
 
