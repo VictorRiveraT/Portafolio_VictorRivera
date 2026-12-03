@@ -60,7 +60,7 @@ export const STATS = [
     label: { es: 'Ciclo UPCH', en: 'UPCH Semester' },
   },
   {
-    value: '9',
+    value: '10',
     label: { es: 'Proyectos', en: 'Projects' },
   },
   {
@@ -326,6 +326,54 @@ export const CERTIFICATIONS: CertificationItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'glaciagua',
+    title: {
+      es: 'GlaciAgua — Alerta Temprana DAR (Hackatón FACI)',
+      en: 'GlaciAgua — Acid Rock Drainage Early Warning (FACI Hackathon)',
+    },
+    course: {
+      es: 'Hackatón FACI UPCH · Reto 4',
+      en: 'UPCH FACI Hackathon · Challenge 4',
+    },
+    term: '2026-2',
+    category: 'architecture',
+    featured: true,
+    role: {
+      es: 'Arquitectura, Microservicios y ML',
+      en: 'Architecture, Microservices & ML',
+    },
+    teamSize: 4,
+    tagline: {
+      es: 'PWA offline-first bilingüe (Español/Quechua) + microservicios y Random Forest para alerta hídrica en Áncash.',
+      en: 'Offline-first Spanish/Quechua PWA + microservices & Random Forest for water-risk alerts in Cordillera Blanca.',
+    },
+    summary: {
+      es: 'Sistema de Alerta Temprana Comunitaria de Drenaje Ácido de Roca (DAR) y metales pesados en la Cordillera Blanca (Huaraz, Áncash), desarrollado para la Hackatón FACI UPCH 2026. Conecta datos hidroquímicos y modelos predictivos de ML con decisiones comunitarias en español y quechua Áncash.',
+      en: 'Community Early Warning System for Acid Rock Drainage (DAR) and heavy metals in Peru’s Cordillera Blanca (Huaraz, Áncash), built for UPCH FACI Hackathon 2026. Connects hydrochemical datasets and ML risk prediction with bilingual Spanish/Quechua community action.',
+    },
+    highlights: {
+      es: [
+        'Frontend PWA offline-first (React 19, Leaflet, IndexedDB/Service Worker) en Español y Quechua Áncash (156 claves + audio) y generador automático de oficios para JASS/ALA.',
+        'Microservicio ML en FastAPI + scikit-learn con Random Forest Regressor (300 árboles, GroupKFold espacial) para predecir pH e incertidumbre (± σ) sobre 26 cuencas peruanas.',
+        'Backend FastAPI + SQLite (WAL) con autenticación por roles, exportación GeoJSON RFC 7946, alertas por correo y despliegue contenerizado en producción (glaciagua.lat).',
+      ],
+      en: [
+        'Offline-first PWA (React 19, Leaflet, IndexedDB/Service Worker) in Spanish & Ancash Quechua (156 keys + audio) with automated official letter generation for local water boards.',
+        'FastAPI + scikit-learn ML microservice running a 300-tree Random Forest Regressor (spatial GroupKFold CV) predicting outlet pH and uncertainty (± σ) across 26 Peruvian basins.',
+        'FastAPI + SQLite (WAL) core backend with role-based auth, RFC 7946 GeoJSON export, email alerts, and containerized production deployment at glaciagua.lat.',
+      ],
+    },
+    metrics: {
+      es: 'En producción (glaciagua.lat) · Español/Quechua · Random Forest · 26 cuencas',
+      en: 'Live at glaciagua.lat · Spanish/Quechua · Random Forest · 26 basins',
+    },
+    languages: ['TypeScript', 'Python'],
+    stack: ['React 19', 'FastAPI', 'scikit-learn', 'Leaflet', 'Tailwind CSS', 'Docker', 'Nginx', 'SQLite', 'PWA'],
+    githubUrl: 'https://github.com/VictorRiveraT/GlaciAgua',
+    liveUrl: 'https://glaciagua.lat',
+    diagramType: 'microservices',
+  },
   {
     id: 'bioasset',
     title: {

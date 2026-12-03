@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Code2,
+  ExternalLink,
   FolderGit2,
   Github,
   Sparkles,
@@ -46,9 +47,11 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
     return project.category === filter;
   });
 
+  const featuredCount = PROJECTS.filter((p) => p.featured).length;
+
   const filters: { id: FilterOption; label: { es: string; en: string } }[] = [
     { id: 'all', label: { es: `Todos (${PROJECTS.length})`, en: `All (${PROJECTS.length})` } },
-    { id: 'featured', label: { es: 'Destacados', en: 'Featured' } },
+    { id: 'featured', label: { es: `Destacados (${featuredCount})`, en: `Featured (${featuredCount})` } },
     { id: 'architecture', label: { es: 'Arquitectura', en: 'Architecture' } },
     { id: 'ml', label: { es: 'ML & NLP', en: 'ML & NLP' } },
     { id: 'systems', label: { es: 'IoT & Sistemas', en: 'IoT & Systems' } },
@@ -116,8 +119,8 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
           </div>
         </motion.div>
 
-        {/* Symmetric 3-column Bouncy Project Grid */}
-        <motion.div layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Centered Flex-Wrap Bouncy Project Cards (no orphan left-alignment) */}
+        <motion.div layout className="mt-8 flex flex-wrap justify-center gap-5">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.article
@@ -138,7 +141,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                 whileHover={{ y: -6, scale: 1.015 }}
                 whileTap={{ y: 1, scale: 0.985 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border border-[#cfe3d8] bg-white/85 shadow-sm backdrop-blur-md hover:border-[#34d399] hover:shadow-xl hover:shadow-[#34d399]/12 focus:outline-none focus:ring-2 focus:ring-[#34d399] dark:border-[#24362c] dark:bg-[#131d17]/85 dark:hover:border-[#34d399]/70 dark:hover:shadow-[#10b981]/12"
+                className="group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-[#cfe3d8] bg-white/85 shadow-sm backdrop-blur-md hover:border-[#34d399] hover:shadow-xl hover:shadow-[#34d399]/12 focus:outline-none focus:ring-2 focus:ring-[#34d399] sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)] dark:border-[#24362c] dark:bg-[#131d17]/85 dark:hover:border-[#34d399]/70 dark:hover:shadow-[#10b981]/12"
               >
                 <div className={`h-1.5 w-full bg-gradient-to-r ${CATEGORY_STRIP[project.category]}`} />
 
@@ -202,18 +205,32 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
 
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(event) => event.stopPropagation()}
-                        className="keycap-chip inline-flex items-center gap-1 rounded-lg border border-[#cfe3d8] bg-white px-2.5 py-1 font-mono text-[10px] font-bold text-[#1f362a] hover:border-[#34d399] dark:border-[#2e4538] dark:bg-[#17241c] dark:text-[#d6ece0] dark:hover:border-[#34d399]"
-                      >
-                        <FolderGit2 className="h-3 w-3" />
-                        GitHub
-                      </a>
-                    )}
+                    <div className="flex items-center gap-1.5">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(event) => event.stopPropagation()}
+                          className="keycap-chip inline-flex items-center gap-1 rounded-lg border border-[#34d399]/60 bg-[#34d399]/15 px-2 py-1 font-mono text-[10px] font-bold text-[#047857] dark:text-[#6ee7b7]"
+                        >
+                          <ExternalLink className="h-3 w-3" />
+                          Live
+                        </a>
+                      )}
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(event) => event.stopPropagation()}
+                          className="keycap-chip inline-flex items-center gap-1 rounded-lg border border-[#cfe3d8] bg-white px-2.5 py-1 font-mono text-[10px] font-bold text-[#1f362a] hover:border-[#34d399] dark:border-[#2e4538] dark:bg-[#17241c] dark:text-[#d6ece0] dark:hover:border-[#34d399]"
+                        >
+                          <FolderGit2 className="h-3 w-3" />
+                          GitHub
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               </motion.article>
@@ -353,6 +370,17 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-end gap-2.5 border-t border-[#dfeee6] pt-4 dark:border-[#24362c]">
+                  {selectedProject.liveUrl && (
+                    <a
+                      href={selectedProject.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="keycap inline-flex items-center gap-2 rounded-xl border border-[#5eead4] bg-[#5eead4]/20 px-4 py-2 text-xs font-extrabold text-[#0f766e] dark:text-[#5eead4]"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                      {locale === 'es' ? 'Abrir plataforma en vivo' : 'Open live site'}
+                    </a>
+                  )}
                   {selectedProject.githubUrl && (
                     <a
                       href={selectedProject.githubUrl}
