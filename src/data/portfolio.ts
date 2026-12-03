@@ -258,11 +258,6 @@ export const LANGUAGES = [
     level: { es: 'Avanzado (C2)', en: 'Advanced (C2)' },
     percent: 96,
   },
-  {
-    name: { es: 'Portugués', en: 'Portuguese' },
-    level: { es: 'Avanzado (C1)', en: 'Advanced (C1)' },
-    percent: 88,
-  },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [

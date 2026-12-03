@@ -229,7 +229,7 @@ export function ProfessionalSection({ locale }: ProfessionalSectionProps) {
                   </span>
                   {locale === 'es' ? 'Idiomas' : 'Languages'}
                 </div>
-                <div className="mt-3.5 grid gap-3 sm:grid-cols-3">
+                <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
                   {LANGUAGES.map((lang) => (
                     <motion.div
                       key={lang.name.es}
