@@ -191,60 +191,68 @@ export function AboutSection({ locale }: AboutSectionProps) {
                 </span>
               </div>
 
-              {PROFILE.hasProfilePhoto ? (
-                <img
-                  src={PROFILE.profilePhotoPath}
-                  alt={PROFILE.fullName}
-                  className="aspect-[16/10] w-full rounded-2xl border border-[#24362c] object-cover"
-                />
-              ) : (
-                <div className="rounded-2xl border border-[#d8eae0] bg-gradient-to-br from-[#edf8f2] to-[#f4fbf7] p-4 dark:border-[#24362c] dark:bg-gradient-to-br dark:from-[#19261f] dark:to-[#101813]">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] text-[#536e60] dark:text-[#98b8a6]">
-                      {locale === 'es' ? 'toca las teclas ↓' : 'press the keys ↓'}
-                    </span>
-                    <span className="rounded-full bg-[#34d399]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#047857] dark:text-[#6ee7b7]">
-                      UPCH 2026
-                    </span>
-                  </div>
-
-                  <div className="mt-3 grid grid-cols-4 gap-2">
-                    {FUN_KEYS.map((item, idx) => {
-                      const active = activeKeyIdx === idx;
-                      return (
-                        <motion.button
-                          key={item.key}
-                          type="button"
-                          onClick={() => setActiveKeyIdx(idx)}
-                          whileHover={{ y: -4, scale: 1.05 }}
-                          whileTap={{ y: 2, scale: 0.94 }}
-                          transition={{ type: 'spring', stiffness: 500, damping: 16 }}
-                          className={`keycap flex h-12 items-center justify-center rounded-xl border font-mono text-sm font-bold ${
-                            active
-                              ? 'border-[#34d399] bg-[#34d399]/20 text-[#172820] dark:bg-[#23382c] dark:text-white'
-                              : 'border-[#cfe3d8] bg-white text-[#354f42] dark:border-[#2e4538] dark:bg-[#131d17] dark:text-[#d6ece0]'
-                          }`}
-                        >
-                          <span className={active ? item.color : ''}>{item.key}</span>
-                        </motion.button>
-                      );
-                    })}
-                  </div>
-
-                  <AnimatePresence mode="wait">
-                    <motion.p
-                      key={activeKeyIdx}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.18 }}
-                      className="mt-3 text-center font-mono text-xs font-semibold text-[#047857] dark:text-[#6ee7b7]"
+              <div className="rounded-2xl border border-[#d8eae0] bg-gradient-to-br from-[#edf8f2] to-[#f4fbf7] p-4 dark:border-[#24362c] dark:bg-gradient-to-br dark:from-[#19261f] dark:to-[#101813]">
+                {PROFILE.hasProfilePhoto && (
+                  <div className="mb-4 flex flex-col items-center">
+                    <motion.div
+                      whileHover={{ scale: 1.04, rotate: 1 }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 18 }}
+                      className="rounded-2xl bg-gradient-to-br from-[#34d399] via-[#86efac] to-[#5eead4] p-[2.5px] shadow-lg shadow-[#10b981]/20"
                     >
-                      ✦ {FUN_KEYS[activeKeyIdx].tip[locale]}
-                    </motion.p>
-                  </AnimatePresence>
+                      <img
+                        src={PROFILE.profilePhotoPath}
+                        alt={PROFILE.fullName}
+                        className="h-36 w-36 rounded-[14px] object-cover object-center sm:h-40 sm:w-40"
+                      />
+                    </motion.div>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[11px] text-[#536e60] dark:text-[#98b8a6]">
+                    {locale === 'es' ? 'toca las teclas ↓' : 'press the keys ↓'}
+                  </span>
+                  <span className="rounded-full bg-[#34d399]/20 px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#047857] dark:text-[#6ee7b7]">
+                    UPCH 2026
+                  </span>
                 </div>
-              )}
+
+                <div className="mt-2.5 grid grid-cols-4 gap-2">
+                  {FUN_KEYS.map((item, idx) => {
+                    const active = activeKeyIdx === idx;
+                    return (
+                      <motion.button
+                        key={item.key}
+                        type="button"
+                        onClick={() => setActiveKeyIdx(idx)}
+                        whileHover={{ y: -4, scale: 1.05 }}
+                        whileTap={{ y: 2, scale: 0.94 }}
+                        transition={{ type: 'spring', stiffness: 500, damping: 16 }}
+                        className={`keycap flex h-11 items-center justify-center rounded-xl border font-mono text-sm font-bold ${
+                          active
+                            ? 'border-[#34d399] bg-[#34d399]/20 text-[#172820] dark:bg-[#23382c] dark:text-white'
+                            : 'border-[#cfe3d8] bg-white text-[#354f42] dark:border-[#2e4538] dark:bg-[#131d17] dark:text-[#d6ece0]'
+                        }`}
+                      >
+                        <span className={active ? item.color : ''}>{item.key}</span>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={activeKeyIdx}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.18 }}
+                    className="mt-2.5 text-center font-mono text-xs font-semibold text-[#047857] dark:text-[#6ee7b7]"
+                  >
+                    ✦ {FUN_KEYS[activeKeyIdx].tip[locale]}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
 
               <div className="mt-3.5 grid grid-cols-4 gap-2">
                 {STATS.map((stat) => (

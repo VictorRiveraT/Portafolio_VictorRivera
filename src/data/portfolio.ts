@@ -25,7 +25,7 @@ export const PROFILE = {
     en: '“A professional future is built continuously.”',
   },
   profilePhotoPath: '/images/profile.jpg',
-  hasProfilePhoto: false,
+  hasProfilePhoto: true,
   cvEsPath: '/cv/Victor-Rivera-CV-ES.pdf',
   cvEnPath: '/cv/Victor-Rivera-CV-EN.pdf',
   location: {
