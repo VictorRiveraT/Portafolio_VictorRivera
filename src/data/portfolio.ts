@@ -14,10 +14,16 @@ export const PROFILE = {
   shortName: 'Victor Rivera',
   initials: 'VR',
   email: 'victor.rivera@upch.pe',
+  phoneDisplay: '+51 937 307 533',
+  phoneHref: 'tel:+51937307533',
   githubUrl: 'https://github.com/VictorRiveraT',
   githubHandle: 'VictorRiveraT',
-  linkedinUrl: 'https://www.linkedin.com',
-  linkedinConfigured: false,
+  linkedinUrl: 'https://www.linkedin.com/in/victor-rivera-torres-826889357',
+  linkedinConfigured: true,
+  motto: {
+    es: '«El futuro profesional es una construcción constante.»',
+    en: '“A professional future is built continuously.”',
+  },
   profilePhotoPath: '/images/profile.jpg',
   hasProfilePhoto: false,
   cvEsPath: '/cv/Victor-Rivera-CV-ES.pdf',
@@ -70,73 +76,59 @@ export const STATS = [
 export const CAREER_PLAN: CareerHorizon[] = [
   {
     phase: { es: 'Corto Plazo', en: 'Short Term' },
-    timeframe: '2026 – 2027',
+    timeframe: 'Etapa 1',
     title: {
-      es: 'Prácticas en ML / Backend & Tesis',
-      en: 'ML / Backend Internship & Thesis',
+      es: 'Prácticas, Graduación y Primer Rol Dev',
+      en: 'Internship, Graduation & First Dev Role',
     },
     description: {
-      es: 'Culminar Ingeniería Informática en la UPCH integrándome a un equipo de ingeniería.',
-      en: 'Finish Informatics Engineering at UPCH while joining a production engineering team.',
+      es: 'Cerrar mi etapa universitaria en la UPCH mientras consolido mi base en desarrollo de software y cloud.',
+      en: 'Complete my UPCH degree while building production engineering and cloud foundations.',
     },
-    goals: {
-      es: [
-        'Prácticas preprofesionales en ML Engineering o Arquitectura Backend.',
-        'Tesis de grado aplicando IA a un problema real.',
-        'Certificación AWS Solutions Architect y fundamentos MLOps.',
-      ],
-      en: [
-        'Internship in ML Engineering or Backend Architecture.',
-        'Applied AI undergraduate thesis solving a real problem.',
-        'AWS Solutions Architect and MLOps fundamentals.',
-      ],
-    },
+    milestones: [
+      { category: 'university', label: { es: 'Iniciar prácticas pre-profesionales', en: 'Start pre-professional internship' } },
+      { category: 'university', label: { es: 'Graduarme en Ingeniería Informática (UPCH)', en: 'Graduate in Informatics Engineering (UPCH)' } },
+      { category: 'university', label: { es: 'Sustentar mi tesis de grado', en: 'Defend undergraduate thesis' } },
+      { category: 'work', label: { es: 'Conseguir empleo como programador', en: 'Land a Software Developer role' } },
+      { category: 'cert', label: { es: 'AWS Certified Developer – Associate', en: 'AWS Certified Developer – Associate' } },
+    ],
   },
   {
     phase: { es: 'Mediano Plazo', en: 'Medium Term' },
-    timeframe: '2027 – 2029',
+    timeframe: 'Etapa 2',
     title: {
-      es: 'Software & ML Engineer en Producción',
-      en: 'Production Software & ML Engineer',
+      es: 'Arquitectura Cloud, TOGAF y Líder Técnico',
+      en: 'Cloud Architecture, TOGAF & Tech Lead',
     },
     description: {
-      es: 'Diseñar sistemas distribuidos y pipelines de IA escalables con impacto medible.',
-      en: 'Design scalable distributed systems and AI pipelines with measurable impact.',
+      es: 'Escalar hacia el diseño de sistemas distribuidos en la nube y liderazgo técnico de equipos.',
+      en: 'Scale into distributed cloud architecture and technical team leadership.',
     },
-    goals: {
-      es: [
-        'Liderar microservicios e IA en producción con CI/CD y observabilidad.',
-        'Conectar Ingeniería + Economía/Finanzas en healthtech o fintech.',
-        'Iniciar posgrado en IA o Sistemas Distribuidos.',
-      ],
-      en: [
-        'Own production microservices and AI systems with CI/CD.',
-        'Combine Engineering + Economics/Finance in healthtech or fintech.',
-        'Begin graduate studies in AI or Distributed Systems.',
-      ],
-    },
+    milestones: [
+      { category: 'cert', label: { es: 'AWS Certified Solutions Architect – Associate', en: 'AWS Certified Solutions Architect – Associate' } },
+      { category: 'work', label: { es: 'Conseguir empleo como Líder Técnico (Tech Lead)', en: 'Step into a Tech Lead role' } },
+      { category: 'cert', label: { es: 'TOGAF® Enterprise Architecture Practitioner', en: 'TOGAF® Enterprise Architecture Practitioner' } },
+      { category: 'cert', label: { es: 'AWS Certified Solutions Architect – Professional', en: 'AWS Certified Solutions Architect – Professional' } },
+    ],
   },
   {
     phase: { es: 'Largo Plazo', en: 'Long Term' },
-    timeframe: '2029+',
+    timeframe: 'Etapa 3',
     title: {
-      es: 'Arquitecto de Soluciones IA y Liderazgo',
-      en: 'AI Solutions Architect & Tech Leadership',
+      es: 'Arquitecto de Soluciones, Empresarial y PhD',
+      en: 'Solutions & Enterprise Architect + PhD',
     },
     description: {
-      es: 'Impulsar innovación tecnológica de alto impacto y liderar equipos multidisciplinarios.',
-      en: 'Drive high-impact technological innovation and lead multidisciplinary teams.',
+      es: 'Especializarme al más alto nivel en arquitectura de software y empresarial sin dejar de aprender.',
+      en: 'Specialize at the highest level in software and enterprise architecture with continuous growth.',
     },
-    goals: {
-      es: [
-        'Dirigir arquitecturas tecnológicas escalables y éticas.',
-        'Contribuir mediante mentoría, investigación aplicada y open source.',
-      ],
-      en: [
-        'Lead scalable, ethical technical architectures.',
-        'Contribute through mentorship, applied research, and open source.',
-      ],
-    },
+    milestones: [
+      { category: 'work', label: { es: 'Conseguir empleo como Arquitecto de Soluciones', en: 'Work as a Solutions Architect' } },
+      { category: 'cert', label: { es: 'TOGAF® Business Architecture Foundation', en: 'TOGAF® Business Architecture Foundation' } },
+      { category: 'grad', label: { es: 'Diplomado en Arquitectura de Software', en: 'Graduate Diploma in Software Architecture' } },
+      { category: 'work', label: { es: 'Conseguir empleo como Arquitecto Empresarial', en: 'Grow into an Enterprise Architect role' } },
+      { category: 'grad', label: { es: 'PhD en Arquitectura de Software y crecimiento continuo', en: 'PhD in Software Architecture & lifelong growth' } },
+    ],
   },
 ];
 
@@ -353,12 +345,12 @@ export const PROJECTS: ProjectItem[] = [
     },
     teamSize: 2,
     tagline: {
-      es: 'Plataforma distribuida de trazabilidad hospitalaria con microservicios, QR y alertas.',
-      en: 'Distributed hospital asset tracking platform with microservices, QR scanning, and alerts.',
+      es: 'Microservicios para gestión y trazabilidad de equipos biomédicos de la Clínica CREO.',
+      en: 'Microservices platform for biomedical equipment management at Clínica CREO.',
     },
     summary: {
-      es: 'Plataforma web distribuida para la gestión integral y trazabilidad de equipos biomédicos hospitalarios. Diseñada sobre microservicios en .NET 8 (C#) contenerizados con Docker y orquestados por un API Gateway en Nginx, con frontend SSR en React y TanStack Start.',
-      en: 'Distributed web platform for managing and tracing hospital biomedical equipment, built on containerized .NET 8 (C#) microservices behind an Nginx API Gateway with a React + TanStack Start SSR frontend.',
+      es: 'Plataforma web distribuida para la gestión integral y trazabilidad de equipos biomédicos de la Clínica CREO. Diseñada sobre microservicios en .NET 8 (C#) contenerizados con Docker y orquestados por un API Gateway en Nginx, con frontend SSR en React y TanStack Start.',
+      en: 'Distributed web platform for managing and tracing biomedical equipment at Clínica CREO, built on containerized .NET 8 (C#) microservices behind an Nginx API Gateway with a React + TanStack Start SSR frontend.',
     },
     highlights: {
       es: [
@@ -373,12 +365,13 @@ export const PROJECTS: ProjectItem[] = [
       ],
     },
     metrics: {
-      es: 'Microservicios .NET 8 · RabbitMQ · Nginx Gateway · QR + RBAC',
-      en: '.NET 8 Microservices · RabbitMQ · Nginx Gateway · QR + RBAC',
+      es: 'Clínica CREO · .NET 8 · RabbitMQ · Nginx Gateway · QR + RBAC',
+      en: 'Clínica CREO · .NET 8 · RabbitMQ · Nginx Gateway · QR + RBAC',
     },
     languages: ['C#', 'TypeScript'],
     stack: ['.NET 8', 'React', 'TanStack Start', 'Tailwind CSS', 'Docker', 'Nginx', 'RabbitMQ', 'JWT / RBAC', 'SendGrid'],
     githubUrl: 'https://github.com/VictorRiveraT/CREO-Bioasset',
+    screenshotUrl: '/images/bioasset.png',
     diagramType: 'microservices',
   },
   {
@@ -425,6 +418,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     languages: ['Python'],
     stack: ['PyTorch', 'Transformer', 'BPE', 'Mixed Precision', 'Beam Search', 'SacreBLEU', 'COMET'],
+    screenshotUrl: '/images/traductor.png',
     diagramType: 'transformer',
   },
   {
@@ -446,12 +440,12 @@ export const PROJECTS: ProjectItem[] = [
     },
     teamSize: 5,
     tagline: {
-      es: 'Portal web post-venta con microservicios Node.js, PostgreSQL y gestión ágil Scrum.',
-      en: 'After-sales web portal built with Node.js microservices, PostgreSQL, and Scrum.',
+      es: 'Portal web post-venta con microservicios para seguimiento de reparaciones de Importaciones Hiraoka.',
+      en: 'After-sales web portal with microservices for repair tracking at Importaciones Hiraoka.',
     },
     summary: {
-      es: 'Portal web post-venta desarrollado como Scrum Master y desarrollador en equipo de 5, utilizando microservicios en Node.js y Express, base de datos PostgreSQL, Docker y Nginx con control de acceso por roles.',
-      en: 'After-sales web portal built as Scrum Master and developer in a 5-person team using Node.js/Express microservices, PostgreSQL, Docker, Nginx, and role-based access control.',
+      es: 'Portal web post-venta para el seguimiento de reparaciones de Importaciones Hiraoka, desarrollado como Scrum Master y desarrollador en equipo de 5 con microservicios en Node.js y Express, PostgreSQL, Docker y Nginx.',
+      en: 'After-sales repair tracking portal for Importaciones Hiraoka built as Scrum Master and developer in a 5-person team using Node.js/Express microservices, PostgreSQL, Docker, Nginx, and RBAC.',
     },
     highlights: {
       es: [
@@ -472,6 +466,7 @@ export const PROJECTS: ProjectItem[] = [
     languages: ['JavaScript', 'SQL'],
     stack: ['Node.js', 'Express', 'PostgreSQL', 'Docker', 'Nginx', 'JWT / RBAC', 'SendGrid', 'Scrum'],
     githubUrl: 'https://github.com/VictorRiveraT/Hiraoka-Services-Portal-PLM',
+    screenshotUrl: '/images/hiraoka.png',
     diagramType: 'plm',
   },
   {
@@ -699,6 +694,7 @@ export const PROJECTS: ProjectItem[] = [
     },
     languages: ['Python', 'JavaScript', 'SQL'],
     stack: ['Flask', 'ECDSA', 'SHA-256', 'SQLite', 'Socket.IO', 'Render'],
+    githubUrl: 'https://github.com/VictorRiveraT/Simulaci-n-Blockchain',
     diagramType: 'blockchain',
   },
   {
@@ -923,5 +919,15 @@ export const AWARDS: AwardItem[] = [
     },
   },
 ];
+
+export const LANGUAGE_COLORS: Record<string, string> = {
+  Python: '#3572A5',
+  'C#': '#178600',
+  TypeScript: '#3178C6',
+  JavaScript: '#F1E05A',
+  'C++': '#F34B7D',
+  SQL: '#E38C00',
+  ANTLR4: '#9DC3FF',
+};
 
 export const TESTIMONIALS: TestimonialItem[] = [];

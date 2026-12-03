@@ -1,3 +1,4 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Award,
   Briefcase,
@@ -45,30 +46,31 @@ export function ProfessionalSection({ locale }: ProfessionalSectionProps) {
   ];
 
   return (
-    <section
-      id="desarrollo"
-      className="border-b border-slate-200/80 bg-slate-100/50 py-14 sm:py-18 dark:border-white/10 dark:bg-[#0a0f1d]"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Title + Quick CV/LinkedIn Actions */}
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div>
-            <span className="font-mono text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-sky-400">
-              02 · {locale === 'es' ? 'Desarrollo Profesional' : 'Professional Development'}
-            </span>
-            <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-              {locale === 'es' ? 'CV, LinkedIn y Certificaciones' : 'CV, LinkedIn & Certifications'}
-            </h2>
-            <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-              {PROFILE.targetRole[locale]}
-            </p>
-          </div>
+    <section id="desarrollo" className="py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        {/* Centered Header + Actions + Tabs */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+          className="text-center"
+        >
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#059669] dark:text-[#6ee7b7]">
+            ✦ 02 · {locale === 'es' ? 'Desarrollo Profesional' : 'Professional Profile'}
+          </span>
+          <h2 className="mt-1.5 font-display text-2xl font-extrabold text-[#172820] sm:text-3xl dark:text-white">
+            {locale === 'es' ? 'CV, LinkedIn y Certificaciones' : 'CV, LinkedIn & Certifications'}
+          </h2>
+          <p className="mx-auto mt-1.5 max-w-xl text-sm text-[#486355] dark:text-[#a2bfb0]">
+            {PROFILE.targetRole[locale]}
+          </p>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="mt-5 flex flex-wrap justify-center gap-2.5">
             <a
               href={PROFILE.cvEsPath}
               download="Victor-Rivera-CV-ES.pdf"
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-blue-700 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              className="keycap inline-flex items-center gap-2 rounded-xl border border-[#34d399] bg-gradient-to-r from-[#34d399] to-[#86efac] px-4 py-2 text-xs font-extrabold text-[#0a1410]"
             >
               <Download className="h-3.5 w-3.5" />
               CV Español
@@ -76,247 +78,286 @@ export function ProfessionalSection({ locale }: ProfessionalSectionProps) {
             <a
               href={PROFILE.cvEnPath}
               download="Victor-Rivera-CV-EN.pdf"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 transition hover:border-blue-400 dark:border-white/15 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400/60"
+              className="keycap inline-flex items-center gap-2 rounded-xl border border-[#cfe3d8] bg-white px-4 py-2 text-xs font-bold text-[#172820] hover:border-[#34d399] dark:border-[#2e4538] dark:bg-[#17241c] dark:text-[#e2f1e8] dark:hover:border-[#34d399]"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-3.5 w-3.5 text-[#059669] dark:text-[#6ee7b7]" />
               CV English
             </a>
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-blue-500/40 bg-blue-600/10 px-4 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-600/20 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300 dark:hover:bg-sky-400/20"
+              className="keycap inline-flex items-center gap-1.5 rounded-xl border border-[#cfe3d8] bg-white px-4 py-2 text-xs font-bold text-[#172820] hover:border-[#5eead4] dark:border-[#2e4538] dark:bg-[#17241c] dark:text-[#e2f1e8] dark:hover:border-[#5eead4]"
             >
-              <Linkedin className="h-3.5 w-3.5" />
+              <Linkedin className="h-3.5 w-3.5 text-[#059669] dark:text-[#5eead4]" />
               LinkedIn
               <ExternalLink className="h-3 w-3" />
             </a>
           </div>
-        </div>
 
-        {/* Interactive Tabs so the section stays clean and uncluttered */}
-        <div className="mt-7 flex flex-wrap gap-2 border-b border-slate-200 pb-4 dark:border-white/10">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
-                activeTab === tab.id
-                  ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:text-slate-900 dark:border-white/10 dark:bg-[#0d1323] dark:text-slate-300 dark:hover:text-white'
-              }`}
+          <div className="mt-6 flex justify-center">
+            <div className="inline-flex flex-wrap justify-center gap-1 rounded-2xl border border-[#cfe3d8] bg-white/85 p-1.5 backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/90">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                    activeTab === tab.id
+                      ? 'text-[#0a1410]'
+                      : 'text-[#536e60] hover:text-[#172820] dark:text-[#98b8a6] dark:hover:text-white'
+                  }`}
+                >
+                  {activeTab === tab.id && (
+                    <motion.span
+                      layoutId="pro-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 26 }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#34d399] to-[#86efac]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label[locale]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Animated Tab Body */}
+        <AnimatePresence mode="wait">
+          {activeTab === 'summary' && (
+            <motion.div
+              key="summary"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              className="mt-8 grid items-stretch gap-5 lg:grid-cols-2"
             >
-              {tab.label[locale]}
-            </button>
-          ))}
-        </div>
-
-        {/* Tab 1: Compact Resume + Stack + Languages */}
-        {activeTab === 'summary' && (
-          <div className="mt-6 grid gap-5 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-6">
-              {/* Experience */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0d1323]">
-                <div className="flex items-center gap-2 font-display text-sm font-bold text-slate-900 dark:text-white">
-                  <Briefcase className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-                  {locale === 'es' ? 'Experiencia' : 'Experience'}
-                </div>
-                {EXPERIENCE.map((exp) => (
-                  <div key={exp.role.es} className="mt-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                        {exp.role[locale]}
-                      </h3>
-                      <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                        {exp.period}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs font-medium text-blue-700 dark:text-sky-400">
-                      {exp.organization[locale]}
-                    </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      {exp.summary[locale]}
-                    </p>
+              <div className="flex flex-col gap-5">
+                <div className="rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
+                  <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#34d399]/20 text-[#059669] dark:text-[#6ee7b7]">
+                      <Briefcase className="h-4 w-4" />
+                    </span>
+                    {locale === 'es' ? 'Experiencia' : 'Experience'}
                   </div>
-                ))}
-              </div>
-
-              {/* Education */}
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0d1323]">
-                <div className="flex items-center gap-2 font-display text-sm font-bold text-slate-900 dark:text-white">
-                  <GraduationCap className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-                  {locale === 'es' ? 'Formación Académica' : 'Education'}
-                </div>
-                <div className="mt-3 space-y-4">
-                  {EDUCATION.map((edu) => (
-                    <div
-                      key={edu.degree.es}
-                      className="border-l-2 border-slate-200 pl-3.5 dark:border-sky-500/30"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                          {edu.degree[locale]}
+                  {EXPERIENCE.map((exp) => (
+                    <div key={exp.role.es} className="mt-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-display text-sm font-bold text-[#172820] dark:text-[#e2f1e8]">
+                          {exp.role[locale]}
                         </h3>
-                        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                          {locale === 'es' ? edu.period : edu.periodEn}
+                        <span className="rounded-lg bg-[#34d399]/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#047857] dark:text-[#6ee7b7]">
+                          {exp.period}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-300">
-                        {edu.institution[locale]}
+                      <p className="mt-0.5 text-xs font-semibold text-[#059669] dark:text-[#86efac]">
+                        {exp.organization[locale]}
                       </p>
-                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                        {edu.details[locale]}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Tech Stack & Languages */}
-            <div className="space-y-5 lg:col-span-6">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0d1323]">
-                <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                  {locale === 'es' ? 'Lenguajes y Tecnologías' : 'Languages & Tech Stack'}
-                </h3>
-                <div className="mt-3.5 space-y-3">
-                  {TECH_STACK.map((group) => (
-                    <div key={group.group.es}>
-                      <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                        {group.group[locale]}
-                      </p>
-                      <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {group.items.map((skill) => (
-                          <span
-                            key={skill}
-                            className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-200"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#0d1323]">
-                <div className="flex items-center gap-2 font-display text-sm font-bold text-slate-900 dark:text-white">
-                  <Languages className="h-4 w-4 text-blue-600 dark:text-sky-400" />
-                  {locale === 'es' ? 'Idiomas' : 'Languages'}
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-3">
-                  {LANGUAGES.map((lang) => (
-                    <div
-                      key={lang.name.es}
-                      className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-center dark:border-white/5 dark:bg-white/[0.03]"
-                    >
-                      <p className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                        {lang.name[locale]}
-                      </p>
-                      <p className="mt-0.5 font-mono text-[11px] text-blue-700 dark:text-sky-400">
-                        {lang.level[locale]}
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#486355] dark:text-[#a2bfb0]">
+                        {exp.summary[locale]}
                       </p>
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
-          </div>
-        )}
 
-        {/* Tab 2: Compact Certifications Grid */}
-        {activeTab === 'certs' && (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CERTIFICATIONS.map((cert) => (
-              <div
-                key={cert.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-blue-400 dark:border-white/10 dark:bg-[#0d1323] dark:hover:border-sky-400/50"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-blue-700 dark:text-sky-400">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      {cert.year}
+                <div className="flex-1 rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
+                  <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#5eead4]/20 text-[#0d9488] dark:text-[#5eead4]">
+                      <GraduationCap className="h-4 w-4" />
                     </span>
-                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-slate-600 dark:bg-white/5 dark:text-slate-400">
-                      {cert.platform ?? 'Oficial'}
-                    </span>
+                    {locale === 'es' ? 'Formación Académica' : 'Education'}
                   </div>
-                  <h3 className="mt-2.5 font-display text-sm font-bold leading-snug text-slate-900 dark:text-white">
-                    {cert.title}
+                  <div className="mt-3.5 space-y-3.5">
+                    {EDUCATION.map((edu) => (
+                      <div
+                        key={edu.degree.es}
+                        className="rounded-2xl border border-[#dfeee6] bg-[#f6fbf8] p-3.5 dark:border-[#24362c] dark:bg-[#0d1410]/70"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1">
+                          <h3 className="font-display text-sm font-bold text-[#172820] dark:text-[#e2f1e8]">
+                            {edu.degree[locale]}
+                          </h3>
+                          <span className="font-mono text-[11px] text-[#536e60] dark:text-[#88a896]">
+                            {locale === 'es' ? edu.period : edu.periodEn}
+                          </span>
+                        </div>
+                        <p className="text-xs font-medium text-[#486355] dark:text-[#b4d0c0]">
+                          {edu.institution[locale]}
+                        </p>
+                        <p className="mt-1 text-xs text-[#536e60] dark:text-[#88a896]">
+                          {edu.details[locale]}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-5">
+                <div className="flex-1 rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
+                  <h3 className="font-display text-sm font-extrabold text-[#172820] dark:text-white">
+                    {locale === 'es' ? 'Lenguajes y Tecnologías' : 'Languages & Tech Stack'}
                   </h3>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
-                    <Award className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                    {cert.issuer}
-                  </p>
+                  <div className="mt-3.5 space-y-3.5">
+                    {TECH_STACK.map((group) => (
+                      <div key={group.group.es}>
+                        <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#536e60] dark:text-[#88a896]">
+                          {group.group[locale]}
+                        </p>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {group.items.map((skill) => (
+                            <span
+                              key={skill}
+                              className="keycap-chip cursor-default rounded-lg border border-[#cfe3d8] bg-[#f6fbf8] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#1f362a] hover:border-[#34d399] dark:border-[#2e4538] dark:bg-[#17241c] dark:text-[#d6ece0] dark:hover:border-[#34d399]"
+                            >
+                              {skill}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-100 pt-3 dark:border-white/10">
-                  {cert.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-white/5 dark:text-slate-300"
-                    >
-                      {skill}
+                <div className="rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85">
+                  <div className="flex items-center gap-2 font-display text-sm font-extrabold text-[#172820] dark:text-white">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-[#86efac]/25 text-[#15803d] dark:text-[#86efac]">
+                      <Languages className="h-4 w-4" />
                     </span>
-                  ))}
+                    {locale === 'es' ? 'Idiomas' : 'Languages'}
+                  </div>
+                  <div className="mt-3 grid grid-cols-3 gap-2.5">
+                    {LANGUAGES.map((lang) => (
+                      <motion.div
+                        key={lang.name.es}
+                        whileHover={{ y: -3, scale: 1.03 }}
+                        transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+                        className="rounded-2xl border border-[#dfeee6] bg-[#f6fbf8] p-3 text-center dark:border-[#24362c] dark:bg-[#0d1410]/75"
+                      >
+                        <p className="font-display text-sm font-bold text-[#172820] dark:text-white">
+                          {lang.name[locale]}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[11px] font-semibold text-[#059669] dark:text-[#6ee7b7]">
+                          {lang.level[locale]}
+                        </p>
+                      </motion.div>
+                    ))}
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-        )}
+            </motion.div>
+          )}
 
-        {/* Tab 3: Embedded PDF Viewer */}
-        {activeTab === 'pdf' && (
-          <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-[#0d1323]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 text-xs dark:border-white/10">
-              <span className="inline-flex items-center gap-2 font-mono font-medium text-slate-700 dark:text-slate-300">
-                <FileText className="h-4 w-4 text-sky-400" />
-                {pdfLang === 'es' ? 'Victor-Rivera-CV-ES.pdf' : 'Victor-Rivera-CV-EN.pdf'}
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPdfLang('es')}
-                  className={`rounded-lg px-3 py-1 font-semibold ${
-                    pdfLang === 'es'
-                      ? 'bg-sky-500 text-slate-950'
-                      : 'text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10'
-                  }`}
+          {/* Centered Flex-Wrap Certifications (so 7 cards center cleanly without orphan left-alignment) */}
+          {activeTab === 'certs' && (
+            <motion.div
+              key="certs"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              className="mt-8 flex flex-wrap justify-center gap-4"
+            >
+              {CERTIFICATIONS.map((cert, index) => (
+                <motion.div
+                  key={cert.id}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.04, type: 'spring', stiffness: 360, damping: 22 }}
+                  whileHover={{ y: -5, scale: 1.015 }}
+                  className="flex w-full flex-col justify-between rounded-2xl border border-[#cfe3d8] bg-white/85 p-4 shadow-sm backdrop-blur-md transition-colors hover:border-[#34d399] sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.75rem)] dark:border-[#24362c] dark:bg-[#131d17]/85 dark:hover:border-[#34d399]/70"
                 >
-                  Español
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPdfLang('en')}
-                  className={`rounded-lg px-3 py-1 font-semibold ${
-                    pdfLang === 'en'
-                      ? 'bg-sky-500 text-slate-950'
-                      : 'text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-white/10'
-                  }`}
-                >
-                  English
-                </button>
-                <a
-                  href={previewUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 font-semibold text-blue-700 hover:underline dark:text-sky-400"
-                >
-                  {locale === 'es' ? 'Abrir' : 'Open'}
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#059669] dark:text-[#6ee7b7]">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        {cert.year}
+                      </span>
+                      <span className="rounded-lg bg-[#ebf5ef] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#486355] dark:bg-[#1f3026] dark:text-[#a8c4b4]">
+                        {cert.platform ?? 'Oficial'}
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 font-display text-sm font-bold leading-snug text-[#172820] dark:text-white">
+                      {cert.title}
+                    </h3>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#536e60] dark:text-[#98b8a6]">
+                      <Award className="h-3.5 w-3.5 shrink-0 text-[#fde68a]" />
+                      {cert.issuer}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-[#dfeee6] pt-3 dark:border-[#24362c]">
+                    {cert.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="rounded-lg bg-[#f6fbf8] px-2 py-0.5 font-mono text-[10px] font-medium text-[#486355] dark:bg-[#0d1410] dark:text-[#a8c4b4]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
+
+          {activeTab === 'pdf' && (
+            <motion.div
+              key="pdf"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+              className="mt-8 overflow-hidden rounded-3xl border border-[#cfe3d8] bg-white/90 shadow-lg backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/90"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#dfeee6] px-4 py-3 text-xs dark:border-[#24362c]">
+                <span className="inline-flex items-center gap-2 font-mono font-semibold text-[#1f362a] dark:text-[#e2f1e8]">
+                  <FileText className="h-4 w-4 text-[#34d399]" />
+                  {pdfLang === 'es' ? 'Victor-Rivera-CV-ES.pdf' : 'Victor-Rivera-CV-EN.pdf'}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setPdfLang('es')}
+                    className={`keycap-chip rounded-lg px-3 py-1 font-bold ${
+                      pdfLang === 'es'
+                        ? 'bg-[#34d399] text-[#0a1410]'
+                        : 'border border-[#2e4538] text-[#536e60] dark:text-[#a8c4b4]'
+                    }`}
+                  >
+                    Español
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPdfLang('en')}
+                    className={`keycap-chip rounded-lg px-3 py-1 font-bold ${
+                      pdfLang === 'en'
+                        ? 'bg-[#34d399] text-[#0a1410]'
+                        : 'border border-[#2e4538] text-[#536e60] dark:text-[#a8c4b4]'
+                    }`}
+                  >
+                    English
+                  </button>
+                  <a
+                    href={previewUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 px-2 py-1 font-bold text-[#059669] hover:underline dark:text-[#6ee7b7]"
+                  >
+                    {locale === 'es' ? 'Abrir' : 'Open'}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
-            </div>
-            <iframe
-              src={previewUrl}
-              title="Vista previa del Currículum Vitae"
-              className="h-[560px] w-full bg-slate-900"
-            />
-          </div>
-        )}
+              <iframe
+                src={previewUrl}
+                title="Vista previa del Currículum Vitae"
+                className="h-[560px] w-full bg-[#0c120f]"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

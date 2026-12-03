@@ -1,6 +1,8 @@
+import { MotionConfig } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AnnexSection } from './components/AnnexSection';
+import { DynamicBackground } from './components/DynamicBackground';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ProfessionalSection } from './components/ProfessionalSection';
@@ -48,25 +50,31 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-[#070b14] dark:text-slate-100">
-      <Navbar
-        locale={locale}
-        onToggleLocale={() => setLocale((prev) => (prev === 'es' ? 'en' : 'es'))}
-        darkMode={darkMode}
-        onToggleDark={() => setDarkMode((prev) => !prev)}
-        activeSection={activeSection}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#f3f8f5] text-[#172820] transition-colors duration-300 dark:bg-[#0c120f] dark:text-[#e2f1e8]">
+        <DynamicBackground darkMode={darkMode} />
 
-      <main>
-        <AboutSection locale={locale} />
-        <ProfessionalSection locale={locale} />
-        <ProjectsSection locale={locale} />
-        <SoftSkillsSection locale={locale} />
-        <AnnexSection locale={locale} />
-      </main>
+        <div className="relative z-10">
+          <Navbar
+            locale={locale}
+            onToggleLocale={() => setLocale((prev) => (prev === 'es' ? 'en' : 'es'))}
+            darkMode={darkMode}
+            onToggleDark={() => setDarkMode((prev) => !prev)}
+            activeSection={activeSection}
+          />
 
-      <Footer locale={locale} />
-    </div>
+          <main>
+            <AboutSection locale={locale} />
+            <ProfessionalSection locale={locale} />
+            <ProjectsSection locale={locale} />
+            <SoftSkillsSection locale={locale} />
+            <AnnexSection locale={locale} />
+          </main>
+
+          <Footer locale={locale} />
+        </div>
+      </div>
+    </MotionConfig>
   );
 }
 

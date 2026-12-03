@@ -51,15 +51,19 @@ export interface CertificationItem {
   skills: string[];
 }
 
+export type CareerMilestoneCategory = 'university' | 'work' | 'cert' | 'grad';
+
+export interface CareerMilestone {
+  category: CareerMilestoneCategory;
+  label: LocalizedText;
+}
+
 export interface CareerHorizon {
   phase: LocalizedText;
   timeframe: string;
   title: LocalizedText;
   description: LocalizedText;
-  goals: {
-    es: string[];
-    en: string[];
-  };
+  milestones: CareerMilestone[];
 }
 
 export interface HobbyItem {
