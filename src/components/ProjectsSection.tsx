@@ -196,13 +196,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
 
                   <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#dfeee6] pt-3.5 text-xs dark:border-[#24362c]">
                     <span className="inline-flex items-center gap-1 font-bold text-[#059669] dark:text-[#6ee7b7]">
-                      {project.screenshotUrl
-                        ? locale === 'es'
-                          ? 'Ver detalles y captura'
-                          : 'Details & capture'
-                        : locale === 'es'
-                          ? 'Ver demo interactiva'
-                          : 'Interactive preview'}
+                      {locale === 'es' ? 'Ver demo interactiva' : 'Interactive preview'}
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
 
@@ -298,7 +292,11 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                   </button>
                 </div>
 
-                <ProjectInteractivePreview project={selectedProject} locale={locale} />
+                <ProjectInteractivePreview
+                  key={selectedProject.id}
+                  project={selectedProject}
+                  locale={locale}
+                />
 
                 {selectedProject.metrics && (
                   <div className="mt-4 inline-block rounded-xl border border-[#34d399]/35 bg-[#34d399]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#047857] dark:text-[#6ee7b7]">

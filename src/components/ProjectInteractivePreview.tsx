@@ -3,12 +3,15 @@ import {
   Activity,
   Cpu,
   Droplets,
+  Languages,
   Lock,
   Music,
   Pause,
   Play,
+  QrCode,
   ShieldCheck,
   Terminal,
+  Wrench,
 } from 'lucide-react';
 import { useState } from 'react';
 import type { Locale, ProjectItem } from '../types';
@@ -16,6 +19,260 @@ import type { Locale, ProjectItem } from '../types';
 interface ProjectInteractivePreviewProps {
   project: ProjectItem;
   locale: Locale;
+}
+
+const BIOASSET_ITEMS = [
+  {
+    code: 'QR-BIO-014',
+    name: 'Monitor Multiparámetro',
+    sede: 'Sede Principal · UCI',
+    status: 'Operativo',
+    badge: 'bg-emerald-500/20 text-emerald-300',
+    nextMaint: 'En 18 días',
+  },
+  {
+    code: 'QR-BIO-008',
+    name: 'Ventilador Mecánico',
+    sede: 'Sede Principal · Emergencias',
+    status: 'En mantenimiento',
+    badge: 'bg-amber-400/20 text-amber-300',
+    nextMaint: 'En curso (SendGrid enviado)',
+  },
+  {
+    code: 'QR-BIO-021',
+    name: 'Desfibrilador Bifásico',
+    sede: 'Sede Sur · Quirófano',
+    status: 'Mantenimiento vencido',
+    badge: 'bg-rose-500/20 text-rose-300',
+    nextMaint: 'Alerta RabbitMQ activa',
+  },
+];
+
+function BioassetPreview({ locale }: { locale: Locale }) {
+  const [itemIdx, setItemIdx] = useState(0);
+  const current = BIOASSET_ITEMS[itemIdx];
+
+  return (
+    <div className="bg-[#121210] p-4 text-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/20 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-400/20 font-display text-xs font-extrabold text-amber-300">
+            C+
+          </span>
+          <div>
+            <p className="font-display text-xs font-extrabold text-white">Creo+ · BIOASSET</p>
+            <p className="font-mono text-[10px] text-amber-300/80">
+              .NET 8 Microservicios · Nginx · RabbitMQ · RBAC
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setItemIdx((prev) => (prev + 1) % BIOASSET_ITEMS.length)}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/45 bg-amber-400/15 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-200 transition hover:bg-amber-400/25"
+        >
+          <QrCode className="h-3.5 w-3.5" />
+          {locale === 'es' ? 'Escanear QR' : 'Scan QR'}
+        </button>
+      </div>
+
+      <div className="mt-3 grid grid-cols-4 gap-2 text-center">
+        {[
+          { label: 'Total', value: '25', color: 'text-amber-300' },
+          { label: 'Operativos', value: '20', color: 'text-emerald-300' },
+          { label: 'Mant.', value: '2', color: 'text-sky-300' },
+          { label: 'Alertas', value: '4', color: 'text-rose-300' },
+        ].map((kpi) => (
+          <div key={kpi.label} className="rounded-xl border border-white/10 bg-white/5 p-2">
+            <p className={`font-display text-sm font-extrabold ${kpi.color}`}>{kpi.value}</p>
+            <p className="font-mono text-[9px] text-slate-400">{kpi.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-3 rounded-xl border border-white/10 bg-[#1a1915] p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="font-mono text-[10px] text-amber-300">{current.code}</p>
+            <p className="font-display text-xs font-bold text-white">{current.name}</p>
+            <p className="text-[11px] text-slate-400">{current.sede}</p>
+          </div>
+          <span className={`rounded-lg px-2 py-0.5 font-mono text-[10px] font-bold ${current.badge}`}>
+            {current.status}
+          </span>
+        </div>
+        <p className="mt-2 font-mono text-[10px] text-emerald-300/90">
+          ✦ {current.nextMaint}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const TRANSFORMER_SAMPLES = [
+  {
+    en: 'The old Soviet Union played the sanctions game as well — for example, against China, Albania, and Yugoslavia.',
+    tokens: "['The', 'Ġold', 'ĠSoviet', 'ĠUnion', 'Ġplayed', 'Ġthe', 'Ġsanctions', 'Ġgame', ...]",
+    esBeam:
+      'La antigua Unión Soviética practicó también el juego de las sanciones: por ejemplo, contra China, Albania y Yugoslavia.',
+    esGreedy:
+      'La vieja Unión Soviética jugó el juego de sanciones también, por ejemplo contra China, Albania y Yugoslavia.',
+  },
+  {
+    en: 'Distributed microservices improve fault isolation and scalability in clinical platforms.',
+    tokens: "['Dist', 'ributed', 'Ġmicro', 'services', 'Ġimprove', 'Ġfault', 'Ġisolation', ...]",
+    esBeam:
+      'Los microservicios distribuidos mejoran el aislamiento de fallos y la escalabilidad en plataformas clínicas.',
+    esGreedy:
+      'Microservicios distribuidos mejoran aislamiento de fallos y escalabilidad en plataformas clínicas.',
+  },
+];
+
+function TransformerPreview({ locale }: { locale: Locale }) {
+  const [sampleIdx, setSampleIdx] = useState(0);
+  const [beam, setBeam] = useState(true);
+  const sample = TRANSFORMER_SAMPLES[sampleIdx];
+
+  return (
+    <div className="bg-[#0e111a] p-4 text-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-500/20 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-300">
+            <Languages className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="font-display text-xs font-extrabold text-white">
+              Transformer EN→ES (100% desde cero)
+            </p>
+            <p className="font-mono text-[10px] text-indigo-300/80">
+              OPUS-100 + Europarl · Custom BPE · Mixed Precision GPU
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSampleIdx((i) => (i + 1) % TRANSFORMER_SAMPLES.length)}
+            className="rounded-lg border border-white/15 bg-white/5 px-2 py-1 font-mono text-[10px] font-bold text-slate-200 hover:border-indigo-400"
+          >
+            {locale === 'es' ? `Ejemplo ${sampleIdx + 1}/2` : `Sample ${sampleIdx + 1}/2`}
+          </button>
+          <button
+            type="button"
+            onClick={() => setBeam((b) => !b)}
+            className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-2 py-1 font-mono text-[10px] font-bold text-emerald-300"
+          >
+            {beam ? 'Beam Search (k=4)' : 'Greedy Decode'}
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-2.5">
+        <div className="rounded-xl border border-white/10 bg-black/30 p-2.5">
+          <p className="font-mono text-[10px] text-slate-400">EN INPUT</p>
+          <p className="mt-1 text-xs text-slate-200">{sample.en}</p>
+          <p className="mt-1.5 truncate font-mono text-[10px] text-indigo-300">{sample.tokens}</p>
+        </div>
+
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2.5">
+          <div className="flex items-center justify-between font-mono text-[10px]">
+            <span className="font-bold text-emerald-300">ES OUTPUT</span>
+            <span className="text-slate-300">SacreBLEU · chrF · COMET</span>
+          </div>
+          <p className="mt-1 text-xs font-medium text-white">
+            {beam ? sample.esBeam : sample.esGreedy}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const HIRAOKA_TICKETS = [
+  {
+    id: '#HS-2041',
+    product: 'Smart TV OLED 55"',
+    stage: 'En Reparación',
+    role: 'Técnico Senior',
+    color: 'bg-amber-500/20 text-amber-300',
+    email: 'Alerta SendGrid: Repuesto instalado',
+  },
+  {
+    id: '#HS-2038',
+    product: 'Refrigeradora Inverter',
+    stage: 'Listo para entrega',
+    role: 'Control de Calidad',
+    color: 'bg-emerald-500/20 text-emerald-300',
+    email: 'Alerta SendGrid: Cliente notificado ✓',
+  },
+  {
+    id: '#HS-2029',
+    product: 'Laptop Gaming 16"',
+    stage: 'Diagnóstico',
+    role: 'Recepción Post-Venta',
+    color: 'bg-rose-500/20 text-rose-300',
+    email: 'Ticket registrado con JWT + RBAC',
+  },
+];
+
+function HiraokaPreview({ locale }: { locale: Locale }) {
+  const [ticketIdx, setTicketIdx] = useState(0);
+  const ticket = HIRAOKA_TICKETS[ticketIdx];
+
+  return (
+    <div className="bg-[#161012] p-4 text-slate-100">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-red-500/25 pb-3">
+        <div className="flex items-center gap-2">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#CC0000] text-white">
+            <Wrench className="h-3.5 w-3.5" />
+          </span>
+          <div>
+            <p className="font-display text-xs font-extrabold text-white">
+              Hiraoka Services · Portal PLM
+            </p>
+            <p className="font-mono text-[10px] text-red-300/90">
+              Node.js · PostgreSQL · Docker · Nginx · Scrum (5 devs)
+            </p>
+          </div>
+        </div>
+        <span className="rounded-md bg-[#CC0000]/20 px-2 py-0.5 font-mono text-[10px] font-bold text-red-300">
+          RBAC Activo
+        </span>
+      </div>
+
+      <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        {HIRAOKA_TICKETS.map((t, idx) => (
+          <button
+            key={t.id}
+            type="button"
+            onClick={() => setTicketIdx(idx)}
+            className={`rounded-xl border p-2.5 text-left transition ${
+              ticketIdx === idx
+                ? 'border-[#CC0000] bg-[#CC0000]/15'
+                : 'border-white/10 bg-white/5 hover:border-white/25'
+            }`}
+          >
+            <p className="font-mono text-[10px] font-bold text-red-300">{t.id}</p>
+            <p className="mt-0.5 truncate font-display text-xs font-bold text-white">{t.product}</p>
+            <p className="mt-1 font-mono text-[10px] text-slate-400">{t.stage}</p>
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-black/30 px-3 py-2.5">
+        <div>
+          <p className="font-mono text-[10px] text-slate-400">
+            {locale === 'es' ? `Responsable: ${ticket.role}` : `Owner: ${ticket.role}`}
+          </p>
+          <p className="font-mono text-[11px] font-semibold text-emerald-300">{ticket.email}</p>
+        </div>
+        <span className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold ${ticket.color}`}>
+          {ticket.stage}
+        </span>
+      </div>
+    </div>
+  );
 }
 
 const GLACIAGUA_BASINS = [
@@ -59,7 +316,6 @@ function GlaciAguaPreview({ locale }: { locale: Locale }) {
 
   return (
     <div className="bg-[#0b1520] p-4 text-slate-100">
-      {/* Top Bar matching GlaciAgua PWA */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sky-500/20 pb-3">
         <div className="flex items-center gap-2">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-sky-300">
@@ -99,7 +355,6 @@ function GlaciAguaPreview({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {/* Interactive Basin Selector + Live Telemetry */}
       <div className="mt-3 grid gap-3 sm:grid-cols-12">
         <div className="space-y-1.5 sm:col-span-5">
           <p className="font-mono text-[10px] uppercase text-slate-400">
@@ -217,7 +472,7 @@ function BlockchainPreview({ locale }: { locale: Locale }) {
           onClick={mineBlock}
           className="rounded-xl border border-[#10b981]/50 bg-[#10b981]/20 px-3 py-1.5 font-mono text-[11px] font-bold text-[#34d399] transition hover:bg-[#10b981]/30"
         >
-          ⛏ {locale === 'es' ? 'Minar Bloque (PoW)' : 'Mine Block (PoW)'}
+          {locale === 'es' ? 'Minar Bloque (PoW)' : 'Mine Block (PoW)'}
         </button>
         <span className="ml-auto self-center font-mono text-[10px] text-slate-400">
           Mempool: {mempool.length} tx
@@ -250,7 +505,7 @@ const ALGORITMIA_PRESETS = [
     name: 'Torres de Hanoi',
     code: `Main |:\n  src <- {C D E F G}\n  HanoiRec 5 src dst aux\n:|\nHanoiRec n src dst aux |:\n  (:) note\n:|`,
     notes: ['C4', 'D4', 'E4', 'F4', 'G4', 'E4', 'C4'],
-    console: 'ANTLR4 OK · 31 movimientos generados -> partitura.pdf + audio.wav',
+    console: 'ANTLR4 OK · 31 movimientos -> partitura.pdf + audio.wav',
   },
   {
     name: 'Arpegio Mayor',
@@ -262,7 +517,6 @@ const ALGORITMIA_PRESETS = [
 
 function AlgoritmiaPreview({ locale }: { locale: Locale }) {
   const [presetIdx, setPresetIdx] = useState(0);
-  const [compiled, setCompiled] = useState(true);
   const preset = ALGORITMIA_PRESETS[presetIdx];
 
   return (
@@ -282,10 +536,7 @@ function AlgoritmiaPreview({ locale }: { locale: Locale }) {
             <button
               key={p.name}
               type="button"
-              onClick={() => {
-                setPresetIdx(idx);
-                setCompiled(true);
-              }}
+              onClick={() => setPresetIdx(idx)}
               className={`rounded-lg px-2.5 py-1 font-mono text-[10px] font-bold transition ${
                 presetIdx === idx
                   ? 'bg-[#ff79c6] text-slate-950'
@@ -321,7 +572,7 @@ function AlgoritmiaPreview({ locale }: { locale: Locale }) {
           </div>
 
           <div className="rounded-xl border border-emerald-500/30 bg-slate-950 px-3 py-2 font-mono text-[10px] text-emerald-400">
-            {compiled ? `✓ ${preset.console}` : 'Idle'}
+            ✓ {preset.console}
           </div>
         </div>
       </div>
@@ -362,7 +613,6 @@ function SafefryPreview({ locale }: { locale: Locale }) {
       </div>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-12">
-        {/* Simulated Physical 16x2 LCD */}
         <div className="rounded-xl border-2 border-emerald-700/70 bg-[#153320] p-3 font-mono text-xs text-[#9ef5b2] shadow-inner sm:col-span-6">
           <p className="text-[10px] opacity-75">LCD 16×2 · SAFEFRY v1</p>
           <p className="mt-1.5 font-bold">CAP: {capacitive} pF</p>
@@ -370,7 +620,6 @@ function SafefryPreview({ locale }: { locale: Locale }) {
           <p className={`mt-1 text-[11px] font-bold ${status.color}`}>&gt; {status.text}</p>
         </div>
 
-        {/* Interactive Slider */}
         <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/5 p-3 sm:col-span-6">
           <label className="font-mono text-[11px] text-slate-300">
             {locale === 'es' ? `Ciclos de fritura simulados: ${cycles}` : `Simulated fry cycles: ${cycles}`}
@@ -621,9 +870,9 @@ function LemonadePreview() {
 
 const PREVIEW_HEADER_LABEL: Record<string, string> = {
   glaciagua: 'glaciagua.lat · Vista interactiva',
-  bioasset: 'creo.bioasset.pe · Captura real',
-  'transformer-translator': 'Transformer_(Traductor).ipynb · Captura real',
-  'hiraoka-plm': 'hiraoka-services · Identidad UI real',
+  bioasset: 'creo.bioasset.pe · Dashboard interactivo',
+  'transformer-translator': 'Transformer_(Traductor).ipynb · Demo BPE',
+  'hiraoka-plm': 'hiraoka-services · Portal PLM',
   safefry: 'safefry-iot · Simulador LCD + Node-RED',
   'student-dropout': 'dropout-ml · Comparador interactivo',
   'upch-theses-bert': 'upch-bert-classifier · Demo interactiva',
@@ -633,6 +882,7 @@ const PREVIEW_HEADER_LABEL: Record<string, string> = {
 };
 
 export function ProjectInteractivePreview({ project, locale }: ProjectInteractivePreviewProps) {
+  const [showCapture, setShowCapture] = useState(false);
   const headerLabel = PREVIEW_HEADER_LABEL[project.id] ?? project.title[locale];
 
   return (
@@ -647,19 +897,30 @@ export function ProjectInteractivePreview({ project, locale }: ProjectInteractiv
         <span className="truncate px-2 font-mono text-[10px] font-semibold text-[#98b8a6]">
           {headerLabel}
         </span>
-        <span className="rounded-md bg-[#34d399]/15 px-2 py-0.5 font-mono text-[9px] font-bold text-[#6ee7b7]">
-          {project.screenshotUrl
-            ? locale === 'es'
-              ? 'Real'
-              : 'Capture'
-            : locale === 'es'
-              ? 'Interactivo'
-              : 'Interactive'}
-        </span>
+
+        {project.screenshotUrl ? (
+          <button
+            type="button"
+            onClick={() => setShowCapture((prev) => !prev)}
+            className="rounded-md border border-[#34d399]/40 bg-[#34d399]/15 px-2 py-0.5 font-mono text-[9px] font-bold text-[#6ee7b7] transition hover:bg-[#34d399]/25"
+          >
+            {showCapture
+              ? locale === 'es'
+                ? 'Ver interactivo'
+                : 'Interactive'
+              : locale === 'es'
+                ? 'Ver captura'
+                : 'Screenshot'}
+          </button>
+        ) : (
+          <span className="rounded-md bg-[#34d399]/15 px-2 py-0.5 font-mono text-[9px] font-bold text-[#6ee7b7]">
+            {locale === 'es' ? 'Interactivo' : 'Interactive'}
+          </span>
+        )}
       </div>
 
-      {/* Body: Real Screenshot OR Faithful Interactive Preview */}
-      {project.screenshotUrl ? (
+      {/* Default: ALL 10 Projects Render Their Unified Interactive Preview */}
+      {showCapture && project.screenshotUrl ? (
         <img
           src={project.screenshotUrl}
           alt={project.title[locale]}
@@ -667,6 +928,12 @@ export function ProjectInteractivePreview({ project, locale }: ProjectInteractiv
         />
       ) : project.id === 'glaciagua' ? (
         <GlaciAguaPreview locale={locale} />
+      ) : project.id === 'bioasset' ? (
+        <BioassetPreview locale={locale} />
+      ) : project.id === 'transformer-translator' ? (
+        <TransformerPreview locale={locale} />
+      ) : project.id === 'hiraoka-plm' ? (
+        <HiraokaPreview locale={locale} />
       ) : project.id === 'blockchain-sim' ? (
         <BlockchainPreview locale={locale} />
       ) : project.id === 'algoritmia' ? (
