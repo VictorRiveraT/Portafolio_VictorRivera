@@ -20,6 +20,10 @@ export const PROFILE = {
   githubHandle: 'VictorRiveraT',
   linkedinUrl: 'https://www.linkedin.com/in/victor-rivera-torres-826889357',
   linkedinConfigured: true,
+  spotifyPlaylistUrl:
+    'https://open.spotify.com/playlist/37i9dQZF1EprTSGa9haarp?si=26f4a1dbe64c4cd2',
+  spotifyEmbedUrl:
+    'https://open.spotify.com/embed/playlist/37i9dQZF1EprTSGa9haarp?utm_source=generator&theme=0',
   motto: {
     es: '«El futuro profesional es una construcción constante.»',
     en: '“A professional future is built continuously.”',

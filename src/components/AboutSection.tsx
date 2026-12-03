@@ -5,7 +5,9 @@ import {
   Compass,
   Cpu,
   Download,
+  ExternalLink,
   Github,
+  Headphones,
   Linkedin,
   Mail,
   MapPin,
@@ -420,6 +422,53 @@ export function AboutSection({ locale }: AboutSectionProps) {
             </AnimatePresence>
           </motion.div>
         </div>
+
+        {/* Cozy Spotify Playlist Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+          className="mt-6 rounded-3xl border border-[#cfe3d8] bg-white/85 p-5 shadow-sm backdrop-blur-md dark:border-[#24362c] dark:bg-[#131d17]/85"
+        >
+          <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#1db954]/20 text-[#15803d] dark:text-[#6ee7b7]">
+                <Headphones className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="font-display text-sm font-extrabold text-[#172820] dark:text-white">
+                  {locale === 'es' ? 'Mi Playlist en Spotify' : 'My Spotify Playlist'}
+                </h3>
+                <p className="text-xs text-[#536e60] dark:text-[#88a896]">
+                  {locale === 'es'
+                    ? 'Lo que escucho mientras programo y construyo proyectos.'
+                    : 'What I listen to while coding and building projects.'}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={PROFILE.spotifyPlaylistUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="keycap-chip inline-flex items-center gap-1.5 rounded-xl border border-[#34d399]/50 bg-[#ecfdf5] px-3 py-1.5 font-mono text-xs font-bold text-[#047857] hover:border-[#34d399] dark:border-[#34d399]/35 dark:bg-[#192920] dark:text-[#6ee7b7]"
+            >
+              Spotify
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+
+          <iframe
+            src={PROFILE.spotifyEmbedUrl}
+            title="Spotify Playlist — Victor Rivera"
+            width="100%"
+            height="152"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+            className="rounded-2xl border-0"
+          />
+        </motion.div>
       </div>
     </section>
   );
