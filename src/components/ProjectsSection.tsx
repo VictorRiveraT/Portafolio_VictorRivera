@@ -14,6 +14,7 @@ import {
 import { useEffect, useState } from 'react';
 import { LANGUAGE_COLORS, PROFILE, PROJECTS } from '../data/portfolio';
 import type { Locale, ProjectCategory, ProjectItem } from '../types';
+import { ProjectInteractivePreview } from './ProjectInteractivePreview';
 
 interface ProjectsSectionProps {
   locale: Locale;
@@ -200,8 +201,8 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                           ? 'Ver detalles y captura'
                           : 'Details & capture'
                         : locale === 'es'
-                          ? 'Ver detalles'
-                          : 'Inspect'}
+                          ? 'Ver demo interactiva'
+                          : 'Interactive preview'}
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </span>
 
@@ -297,13 +298,7 @@ export function ProjectsSection({ locale }: ProjectsSectionProps) {
                   </button>
                 </div>
 
-                {selectedProject.screenshotUrl && (
-                  <img
-                    src={selectedProject.screenshotUrl}
-                    alt={selectedProject.title[locale]}
-                    className="mt-4 w-full rounded-2xl border border-[#24362c] object-cover"
-                  />
-                )}
+                <ProjectInteractivePreview project={selectedProject} locale={locale} />
 
                 {selectedProject.metrics && (
                   <div className="mt-4 inline-block rounded-xl border border-[#34d399]/35 bg-[#34d399]/15 px-3 py-1.5 font-mono text-xs font-bold text-[#047857] dark:text-[#6ee7b7]">
