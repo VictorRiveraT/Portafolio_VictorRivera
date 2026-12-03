@@ -463,7 +463,7 @@ export function AboutSection({ locale }: AboutSectionProps) {
             src={PROFILE.spotifyEmbedUrl}
             title="Spotify Playlist — Victor Rivera"
             width="100%"
-            height="152"
+            height="352"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
             className="rounded-2xl border-0"

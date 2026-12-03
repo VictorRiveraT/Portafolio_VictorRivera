@@ -37,8 +37,8 @@ export const PROFILE = {
     en: 'Lima, Peru',
   },
   courseTag: {
-    es: 'C1342 · Desarrollo Profesional II · UPCH (2026-2)',
-    en: 'C1342 · Professional Development II · UPCH (2026-2)',
+    es: 'Ingeniería Informática · UPCH · Lima, Perú',
+    en: 'Informatics Engineering · UPCH · Lima, Peru',
   },
   headline: {
     es: 'Ingeniería Informática · Machine Learning & Arquitectura de Software',
